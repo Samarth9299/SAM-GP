@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>APEX GP - Formula Racing</title>
+<title>SAM-GP - Formula Racing</title>
 <meta name="description" content="A free 3D formula racing game that runs in the browser on desktop, tablet and phone.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#121212">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="APEX GP">
+<meta name="apple-mobile-web-app-title" content="SAM-GP">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Cpath d='M10 46 32 14l22 32H42L32 31 22 46z' fill='%231ed760'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <style>
@@ -124,7 +124,7 @@ body.portrait #tower{top:calc(8.6em + var(--st));width:11.6em}
 body.portrait #gaps{top:auto;bottom:calc(var(--ctl,0px) + 8.4em + var(--sb))}
 body.portrait.touch #hudbtns{top:calc(13em + var(--st));right:calc(1em + var(--sr))}
 body.portrait #cluster{bottom:calc(var(--ctl,0px) + 1em + var(--sb));width:min(25em,94vw)}
-body.portrait.touch #tyres{top:calc(18.5em + var(--st))}
+body.portrait #tyres{bottom:auto;right:auto;left:calc(1em + var(--sl));top:calc(18.5em + var(--st));width:11em}
 body.portrait #msgs{top:36%} body.portrait #lights{top:27%} body.portrait #wrong{top:29%}
 
 /* ---------- Touch controls ---------- */
@@ -289,11 +289,11 @@ body.portrait #s-menu .sheet{width:100%;height:66%;padding:16px 0 0;border-radiu
 
 <div id="screens"></div>
 
-<div id="loading"><div class="logo">APEX<b>GP</b></div><div id="loadbar"><i></i></div><div id="loadmsg">Loading the 3D engine</div></div>
-<noscript><div style="position:fixed;inset:0;z-index:99;background:#121212;color:#fff;padding:40px;font-size:18px">APEX GP needs JavaScript. Turn it on and reload the page.</div></noscript>
+<div id="loading"><div class="logo">SAM-<b>GP</b></div><div id="loadbar"><i></i></div><div id="loadmsg">Loading the 3D engine</div></div>
+<noscript><div style="position:fixed;inset:0;z-index:99;background:#121212;color:#fff;padding:40px;font-size:18px">SAM-GP needs JavaScript. Turn it on and reload the page.</div></noscript>
 <script type="module">
 /* =====================================================================
-   APEX GP - single-file formula racing game
+   SAM-GP - single-file formula racing game
    Sections: CONFIG / DATA / Utils / Track / CarModel / Physics (Car) /
              AI / Particles / Camera / Input / Audio / HUD / UI / Race / Game
    Units: metres, seconds, kilograms, radians. Y is up.
@@ -412,8 +412,8 @@ const isTouch = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in wi
 
 /* localStorage can be blocked (private mode, file://), so every access is guarded. */
 const Store = {
-  get(k, d) { try { const v = localStorage.getItem('apexgp.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('apexgp.' + k, JSON.stringify(v)); } catch { /* storage is off: play on without saving */ } }
+  get(k, d) { try { const v = localStorage.getItem('samgp.' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('samgp.' + k, JSON.stringify(v)); } catch { /* storage is off: play on without saving */ } }
 };
 
 const bootMsg = (msg, pct) => { $('loadmsg').textContent = msg; if (pct != null) $('loadbar').firstElementChild.style.width = pct + '%'; };
@@ -768,7 +768,7 @@ class TrackView {
     this.mesh(this.ribbon([[() => h - .03, () => .012, 0], [() => h + .85, () => .085, .6], [() => h + 1.35, () => .015, 1]], { v: 3.2, keep: t.kerbR, color: kc }), km);
   }
   _adTex() {
-    const ads = [['VOLTEX', '#1ed760', '#0b0b0b'], ['KAIROS', '#ffffff', '#c1121f'], ['NOVAFUEL', '#ffd400', '#122a7a'], ['APEX GP', '#0b0b0b', '#1ed760'], ['ORBITAL', '#101a3a', '#ffffff'], ['HEXA TYRES', '#ff7a00', '#111111'], ['LUMEN', '#f4f4f4', '#5a22c8'], ['PULSAR', '#00c9b7', '#071a1a']];
+    const ads = [['VOLTEX', '#1ed760', '#0b0b0b'], ['KAIROS', '#ffffff', '#c1121f'], ['NOVAFUEL', '#ffd400', '#122a7a'], ['SAM-GP', '#0b0b0b', '#1ed760'], ['ORBITAL', '#101a3a', '#ffffff'], ['HEXA TYRES', '#ff7a00', '#111111'], ['LUMEN', '#f4f4f4', '#5a22c8'], ['PULSAR', '#00c9b7', '#071a1a']];
     return canvasTex(2048, 64, (c, w, H) => { const k = w / ads.length; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = 'italic 900 42px Helvetica,Arial,sans-serif'; ads.forEach(([t, bg, fg], i) => { c.fillStyle = bg; c.fillRect(i * k, 0, k, H); c.fillStyle = fg; c.fillText(t, i * k + k / 2, H / 2 + 3, k - 24); }); }, { aniso: 8 });
   }
   _barriers() {
@@ -833,7 +833,7 @@ class TrackView {
     for (let k = 0; k < 5; k++) b.box(.3, 1.7, 1.2, '#050505', { x: v.x - .45, y: gy + Hh - .5, z: v.z + (k - 2) * 1.7 });
     this.mesh(b.build(), this.mat({ vertexColors: true }), true);
     for (let k = 0; k < 5; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.42, 14, 10), new THREE.MeshBasicMaterial({ color: '#2a0808', toneMapped: false })); m.position.set(v.x - .62, gy + Hh - .5, v.z + (k - 2) * 1.7); m.scale.x = .4; this.group.add(m); this.lights.push(m); }
-    const title = canvasTex(1024, 96, (c, w, H) => { c.fillStyle = '#121212'; c.fillRect(0, 0, w, H); c.font = 'italic 900 70px Helvetica,Arial'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('APEX', w / 2 - 74, 73); c.fillStyle = '#1ed760'; c.fillText('GP', w / 2 + 88, 73); }, { repeat: false });
+    const title = canvasTex(1024, 96, (c, w, H) => { c.fillStyle = '#121212'; c.fillRect(0, 0, w, H); c.font = 'italic 900 70px Helvetica,Arial'; c.textAlign = 'left'; const a = c.measureText('SAM-').width, x = (w - a - c.measureText('GP').width) / 2; c.fillStyle = '#fff'; c.fillText('SAM-', x, 73); c.fillStyle = '#1ed760'; c.fillText('GP', x + a, 73); }, { repeat: false });
     this.titleTex = title; const pg = new THREE.PlaneGeometry(2 * h + 5, 1.3); pg.rotateY(-PI / 2); pg.translate(v.x - .42, gy + Hh + 1.2, v.z); this.mesh(pg, new THREE.MeshBasicMaterial({ map: title }), false, false);
     // sponsor bridge over the second-longest straight
     const z = t.straights.find(q => { const c = mod(q.from + q.len * .55, t.length); return Math.abs(t.rel(c)) > 420; }); if (z) {
@@ -1610,8 +1610,13 @@ class HUD {
     for (const k of ['S', 'M', 'H', 'W']) { const b = el('button', 'cmp', k); b.style.borderColor = CONFIG.tyres[k].color; b.setAttribute('aria-label', CONFIG.tyres[k].name); b.onclick = () => this.g.pickTyre(k); b.dataset.k = k; $('pit-opts').appendChild(b); }
     $('b-pause').onclick = () => game.pause(); $('b-cam').onclick = () => game.nextCamera();
   }
+  /* leaderboard length: 5 rows on phones and tall windows, 10 otherwise. Runs again when the screen turns. */
+  sizeTower() {
+    if (!this.race) return; const compact = Math.min(innerWidth, innerHeight) < 520 || innerHeight > innerWidth, want = Math.min(this.race.cars.length, compact ? 5 : 10); if (want === this.nRows) return; this.nRows = want; this.t = 9; $('tower').innerHTML = ''; this.rows = [];
+    for (let i = 0; i < want; i++) { const r = el('div', 'row', '<span class="p"></span><span class="c"></span><span class="n"></span><span class="g"></span><span class="t"></span>'), k = r.children; $('tower').appendChild(r); this.rows.push({ r, p: k[0], c: k[1], n: k[2], g: k[3], t: k[4] }); }
+  }
   start(race) {
-    this.race = race; const n = race.cars.length, compact = Math.min(innerWidth, innerHeight) < 520; this.nRows = Math.min(n, compact ? 5 : 10); $('tower').innerHTML = ''; this.rows = []; for (let i = 0; i < this.nRows; i++) { const r = el('div', 'row', '<span class="p"></span><span class="c"></span><span class="n"></span><span class="g"></span><span class="t"></span>'), k = r.children; $('tower').appendChild(r); this.rows.push({ r, p: k[0], c: k[1], n: k[2], g: k[3], t: k[4] }); }
+    this.race = race; this.nRows = 0; this.sizeTower();
     const trial = race.mode === 'trial'; show($('tower'), !trial); show($('gaps'), !trial); show($('h-poswrap'), !trial); show($('tyres'), !trial); $('msgs').innerHTML = ''; show($('wrong'), false); show($('pitbox'), false); this.setLights(0); this.root.classList.remove('hidden'); this.board(false); this.drawMapBase(race.track); this.t = 9;
   }
   hide() { this.root.classList.add('hidden'); }
@@ -1656,7 +1661,7 @@ class UI {
   menu() {
     const s = settings, best = Store.get('best', {}), ch = Store.get('champ', null), race = s.mode !== 'trial', keep = this.root.querySelector('.scroll')?.scrollTop || 0, was = this.now === 'menu';
     const M = [['race', 'Quick Race', '10 cars, one track'], ['trial', 'Time Trial', 'Beat your ghost'], ['champ', 'Championship', 'Three races, points']];
-    this.open('menu', `<div class="sheet"><header><div class="logo">APEX<b>GP</b></div><div style="display:flex;gap:8px"><button class="btn" data-a="help">Help</button><button class="btn" data-a="settings">Settings</button></div></header><div class="scroll">
+    this.open('menu', `<div class="sheet"><header><div class="logo">SAM-<b>GP</b></div><div style="display:flex;gap:8px"><button class="btn" data-a="help">Help</button><button class="btn" data-a="settings">Settings</button></div></header><div class="scroll">
       <div class="modes">${M.map(([k, t, d]) => `<button data-a="set" data-v="mode:${k}" class="${s.mode === k ? 'sel' : ''}" aria-pressed="${s.mode === k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
       ${s.mode === 'champ' ? '<h3>Rounds</h3>' : '<h3>Track</h3>'}<div class="trks">${TRACKS.map((t, i) => `<button class="trk ${s.track === t.id && s.mode !== 'champ' ? 'sel' : ''}" data-a="set" data-v="track:${t.id}">${this.thumb(t)}<b>${s.mode === 'champ' ? i + 1 + '. ' : ''}${t.name}</b><span>${t.blurb}</span><em>${best[t.id + (s.wet ? '.wet' : '')] ? 'Best ' + fmt(best[t.id + (s.wet ? '.wet' : '')]) : 'No time yet'}</em></button>`).join('')}</div>
       <div class="opt2">${race ? `<div><h3>Laps</h3>${this.seg('laps', [[1, '1'], [2, '2'], [3, '3']])}</div><div><h3>Difficulty</h3>${this.seg('level', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']])}</div>` : ''}
@@ -1714,7 +1719,7 @@ class Game {
   resize() {
     const w = innerWidth, h = innerHeight; if (!w || !h) return; this.w = w; this.h = h; const pr = Math.min(devicePixelRatio || 1, this.q.pr) * this.scale; this.renderer.setPixelRatio(pr); this.renderer.setSize(w, h, false); const touch = isTouch || this.forceTouch, port = h > w;
     document.body.classList.toggle('portrait', port); document.body.classList.toggle('touch', !!touch); const S = document.documentElement.style, hud = clamp(Math.min(w / 1200, h / 700), .66, 1.35); S.setProperty('--h', (port && w > 600 ? clamp(w / 900, .8, 1.2) : port ? clamp(w / 520, .6, .85) : hud) * settings.hud); S.setProperty('--tb', settings.btnSize); S.setProperty('--to', settings.btnOpacity);
-    const u = port ? Math.min((w - 84) / 4.3 / Math.max(1, settings.btnSize), 120) : Math.min(h * .235, w * .115, 125); S.setProperty('--tu', u); S.setProperty('--ctl', touch && port ? (u * settings.btnSize * 2.18 + 34) + 'px' : '0px'); this.rig.resize(w, h); this.frameOffset(); this.touchLayout();
+    const u = port ? Math.min((w - 84) / 4.3 / Math.max(1, settings.btnSize), 120) : Math.min(h * .235, w * .115, 125); S.setProperty('--tu', u); S.setProperty('--ctl', touch && port ? (u * settings.btnSize * 2.18 + 34) + 'px' : '0px'); this.rig.resize(w, h); this.frameOffset(); this.touchLayout(); this.hud.sizeTower();
   }
   /* shifts the picture so the car is not hidden behind menus or thumbs */
   frameOffset() { const p = this.h > this.w; if (this.ui.now === 'menu') { const s = document.querySelector('#s-menu .sheet'), b = s?.getBoundingClientRect(); if (b) p ? this.rig.setOffset(0, b.height / this.h / 2) : this.rig.setOffset(-b.width / this.w / 2, 0); } else if (this.running || this.paused) this.rig.setOffset(0, p && document.body.classList.contains('touch') ? .10 : 0); else this.rig.setOffset(0, 0); }
@@ -1802,7 +1807,7 @@ class Game {
 /* ------------------------------ Boot ------------------------------ */
 const nextFrame = () => new Promise(r => { let done = false; const f = () => { if (!done) { done = true; r(); } }; requestAnimationFrame(f); setTimeout(f, 60); }); // the timeout keeps loading alive in background tabs
 try {
-  await nextFrame(); const game = window.APEX = new Game(); bootMsg('Building the circuit', 55); await nextFrame();
+  await nextFrame(); const game = window.SAMGP = new Game(); bootMsg('Building the circuit', 55); await nextFrame();
   game.resize(); game.toMenu(); bootMsg('Warming up the engine', 85); await nextFrame();
   show($('fps'), settings.fps); game.renderer.compile(game.scene, game.rig.cam); game.last = performance.now(); requestAnimationFrame(game.frame); bootMsg('Ready', 100); $('loading').classList.add('done'); setTimeout(() => $('loading').classList.add('hidden'), 500);
 } catch (e) {

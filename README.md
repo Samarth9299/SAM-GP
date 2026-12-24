@@ -1,8 +1,8 @@
-# APEX GP
+# SAM-GP
 
 A 3D formula racing game that runs in the browser, on a computer, tablet or phone. The whole game is one HTML file: no install, no build step, no image or sound files.
 
-**Play it:** https://samarth9299.github.io/apex-gp/
+**Play it:** https://samarth9299.github.io/SAM-GP/
 
 ![Racing on Solara Ring](docs/desktop.jpg)
 
